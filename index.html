@@ -98,7 +98,7 @@ nav.gnb a:hover{color:#fff}
 /* 슬라이드3 */
 .s3 h2{font-weight:900;font-size:clamp(34px,7.4vw,104px);letter-spacing:-2px;line-height:1;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.6)}
 .s3 p{font-size:clamp(17px,2.6vw,36px);font-weight:300;margin-top:14px}
-.hero .arrows{position:absolute;right:auto;left:0;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;background:rgba(0,0,0,.3)}
+.hero .arrows{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;background:rgba(0,0,0,.3)}
 .hero .arrows button{background:none;border:0;color:#fff;font-size:38px;width:58px;height:54px;cursor:pointer;font-weight:300}
 .bars{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:5;display:flex;gap:6px}
 .bars span{width:clamp(50px,9vw,150px);height:5px;background:rgba(205,181,148,.35);position:relative;overflow:hidden;cursor:pointer}
@@ -271,9 +271,127 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold2);outline-offs
 .tcard ul{margin-top:4px;font-size:12.5px}
 @media (max-width:860px){.trainers{grid-template-columns:1fr!important}}
 @media (max-width:520px){.tcard{grid-template-columns:1fr}.tphoto{min-height:380px}.tcard .info{border-left:0;border-top:3px solid var(--gold)}}
+
+/* ===== 화려한 레이어 ===== */
+@keyframes foil{to{background-position:-200% center}}
+.logo .mono,.sec-head .en,.sec-head .ko,.s2 .num,.case-cap .big,.tcard .name .fam,.story-text .mono-big,footer .flogo .mono{background:linear-gradient(110deg,#8a6a2f 0%,#f7e7b0 18%,#c9a35a 36%,#fff4cf 50%,#a8823e 66%,#f3dc9a 84%,#8a6a2f 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 7s linear infinite}
+.sec-head{border-bottom-color:transparent;border-image:linear-gradient(90deg,var(--gold),rgba(201,173,114,.08)) 1}
+
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(0deg,rgba(201,173,114,.22),transparent);z-index:1;pointer-events:none}
+#dust{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.hero .arrows{right:auto;left:0}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.slide.on .photo{animation:kb 7s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.slide.on .strip,.slide.on .box,.s3.on h2{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.slide.on .under,.s3.on p{animation:rise 1s .35s cubic-bezier(.2,.7,.2,1) both}
+.s1 .strip{position:relative;overflow:hidden;box-shadow:0 0 0 1px #f3dc9a,0 20px 60px -20px rgba(201,173,114,.7)}
+.s1 .strip::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(232,214,166,.85) 50%,transparent 65%);transform:translateX(-120%);animation:sweep 4s 1.2s ease-in-out infinite}
+@keyframes sweep{60%,100%{transform:translateX(120%)}}
+.s2 .box{border:1px solid rgba(201,173,114,.5);box-shadow:0 0 60px -10px rgba(201,173,114,.35)}
+
+.ribbon{position:relative;z-index:4;overflow:hidden;background:linear-gradient(90deg,#7a5c26,#d9bd7d 22%,#f6e6b2 50%,#d9bd7d 78%,#7a5c26);color:#14100a;border-block:1px solid #f6e6b2;box-shadow:0 10px 30px -10px rgba(201,173,114,.5)}
+.ribbon .track{display:flex;width:max-content;animation:marq 40s linear infinite}
+.ribbon .grp{display:flex;align-items:center;flex:none}
+.ribbon span{padding:14px 0;font-weight:900;font-style:italic;font-size:15px;white-space:nowrap}
+.ribbon i{font-style:normal;padding:0 22px;font-size:12px;opacity:.65}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+#trainer{background:radial-gradient(ellipse 70% 35% at 50% 0%,rgba(201,173,114,.14),transparent 70%)}
+.tcard{border:1px solid rgba(201,173,114,.22);transition:transform .45s,box-shadow .45s,border-color .45s}
+.tcard:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 24px 60px -24px rgba(201,173,114,.6)}
+.tphoto{overflow:hidden}
+.tphoto .photo{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.tcard:hover .tphoto .photo{transform:scale(1.07)}
+
+.steps div{transition:border-color .3s,transform .3s}
+.steps div:hover{border-color:var(--gold);transform:translateY(-4px)}
+.case{border-color:rgba(201,173,114,.45);box-shadow:0 0 80px -30px rgba(201,173,114,.45)}
+.gallery{background:linear-gradient(135deg,#2a2419,#141210 60%,#2a2419)}
+.gallery .photo{transition:transform .8s cubic-bezier(.2,.7,.2,1);outline:1px solid rgba(201,173,114,.25)}
+.gallery .photo:hover{transform:scale(1.03);z-index:1}
+.btn.fill,.btn.fill:hover{background:linear-gradient(100deg,#b38f45,#f6e6b2 50%,#b38f45);background-size:200% auto;color:#14100a;border-color:#e8d6a6;transition:background-position .6s}
+.btn.fill:hover{background-position:right center}
+
+.cta{position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;width:70vmax;height:70vmax;left:50%;top:50%;margin:-35vmax 0 0 -35vmax;background:radial-gradient(circle,rgba(201,173,114,.28),transparent 60%);animation:glow 6s ease-in-out infinite alternate;pointer-events:none}
+.cta>*{position:relative}
+@keyframes glow{from{transform:scale(.8)}to{transform:scale(1.15)}}
+.cta .q em{background:linear-gradient(110deg,#c9a35a,#fff4cf 50%,#c9a35a);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 5s linear infinite}
+@keyframes ring{from{box-shadow:0 0 0 0 rgba(201,173,114,.6)}to{box-shadow:0 0 0 18px rgba(201,173,114,0)}}
+.side-sns a[title="네이버 톡톡 상담"]{background:linear-gradient(135deg,#b38f45,#f3dc9a);color:#14100a;border-color:#f3dc9a;animation:ring 2.2s ease-out infinite}
+@media (max-width:860px){.ribbon span{font-size:13px;padding:11px 0}.ribbon i{padding:0 16px}}
+
+/* 바디프로필 갤러리 */
+#bodyprofile{background:radial-gradient(ellipse 60% 40% at 80% 30%,rgba(201,173,114,.12),transparent 70%)}
+.bp-rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,30%);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.bp-rail:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+.bp-card{scroll-snap-align:start;position:relative;margin:0;overflow:hidden;border:1px solid rgba(201,173,114,.35);background:#111;aspect-ratio:4/5;box-shadow:0 20px 50px -25px rgba(201,173,114,.45)}
+.bp-card img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.bp-card:hover img{transform:scale(1.06)}
+.bp-card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.78),transparent 38%);pointer-events:none}
+.bp-card figcaption{position:absolute;left:16px;bottom:14px;z-index:1;font-size:14px;color:var(--gold2)}
+.bp-card figcaption b{font-size:20px;color:#fff;margin-right:6px}
+.bp-nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.bp-nav button{width:48px;height:48px;border:1px solid var(--beige);background:transparent;color:var(--beige);font-size:26px;line-height:1;cursor:pointer;transition:.2s}
+.bp-nav button:hover{background:var(--gold);color:#000}
+.bp-nav .btn{margin-left:auto}
+@media (max-width:860px){.bp-rail{grid-auto-columns:72%}.bp-nav .btn{margin-left:0;flex:1 1 100%}}
+
+/* 스크롤 모션 */
+.sbar{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:3px;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#8a6a2f,#f6e6b2,#c9a35a);z-index:90;pointer-events:none;box-shadow:0 0 12px rgba(246,230,178,.6)}
+.motion .rv{opacity:0;transform:translateY(56px) scale(.97);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.motion .rv.in{opacity:1;transform:none}
+.motion .hero .copy{transform:translateY(calc(var(--hp,0) * 120px)) scale(calc(1 - var(--hp,0) * .14));opacity:calc(1 - var(--hp,0) * 1.5)}
+
+/* 단체 바디프로필 (스크롤하면 옆으로) */
+#team{padding:0;background:#0a0a0a;border-block:1px solid rgba(201,173,114,.25)}
+#team .stage{position:relative;overflow-x:auto;padding-block:90px 60px;background:radial-gradient(ellipse 70% 60% at 25% 45%,rgba(201,173,114,.16),transparent 70%)}
+.motion #team .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center;padding-block:60px 20px}
+#team .track{display:flex;gap:28px;align-items:center;width:max-content;padding-inline:max(20px,6vw);will-change:transform}
+#team .intro{flex:none;width:min(440px,82vw)}
+#team .intro .en{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(40px,6vw,84px);line-height:1;background:linear-gradient(110deg,#8a6a2f,#f7e7b0 25%,#c9a35a 45%,#fff4cf 55%,#a8823e 75%,#f3dc9a);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 7s linear infinite}
+#team .intro h2{font-size:clamp(26px,3.2vw,40px);font-weight:900;line-height:1.3;margin:18px 0 12px}
+#team .intro p{color:#ddd8cf;font-size:15.5px;max-width:38ch}
+#team figure{flex:none;margin:0;height:min(68vh,640px);aspect-ratio:var(--ar);position:relative;overflow:hidden;border:1px solid rgba(201,173,114,.4);box-shadow:0 30px 70px -30px rgba(201,173,114,.55)}
+#team figure img{width:100%;height:100%;object-fit:cover;transform:scale(var(--s,1))}
+#team .outro{flex:none;width:min(360px,80vw)}
+#team .outro h3{font-size:clamp(24px,2.8vw,34px);font-weight:900;line-height:1.35;margin-bottom:22px}
+@media (max-width:860px){#team figure{height:min(58vh,520px)}}
+
+/* 회원 바디프로필 · 끌어서 비교 */
+.mem-head{margin:80px 0 26px}
+.mem-head h3{font-size:clamp(22px,2.6vw,30px);font-weight:900;color:var(--beige)}
+.mem-head p{color:#ddd8cf;margin-top:6px}
+.cmp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;margin-bottom:44px}
+.cmp-wrap{position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid rgba(201,173,114,.45);box-shadow:0 0 80px -30px rgba(201,173,114,.5);max-width:520px;width:100%}
+.cmp-wrap:focus-within{outline:2px solid var(--gold2);outline-offset:4px}
+.cmp-wrap>img,.cmp-before img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.cmp-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:linear-gradient(#f6e6b2,#c9a35a);pointer-events:none;box-shadow:0 0 18px rgba(246,230,178,.7);z-index:2}
+.cmp-line i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#b38f45,#f6e6b2);color:#14100a;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:17px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.cmp-tag{position:absolute;top:12px;z-index:2;font-family:'Playfair Display',serif;font-style:italic;font-size:15px;background:rgba(0,0,0,.65);color:#fff;padding:2px 12px;pointer-events:none}
+.cmp-tag.l{left:12px}.cmp-tag.r{right:12px}
+.cmp-wrap input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:3}
+.cmp-text .tag{display:inline-block;background:linear-gradient(90deg,#b38f45,#e8d6a6);color:#000;font-size:11px;font-weight:900;font-style:italic;padding:1px 10px}
+.cmp-text h3{font-size:28px;font-weight:900;margin-top:10px}
+.cmp-text .sub{color:var(--gold);font-weight:700;margin:4px 0 14px}
+.cmp-text p{color:#ddd8cf}
+@media (max-width:860px){.cmp{grid-template-columns:1fr}}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:center;margin-bottom:44px}
+.duo-pair{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.duo-pair figure{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid rgba(201,173,114,.45);box-shadow:0 20px 50px -25px rgba(201,173,114,.5)}
+.duo-pair img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.duo-pair figure:hover img{transform:scale(1.05)}
+.duo-arrow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#b38f45,#f6e6b2);color:#14100a;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:24px;box-shadow:0 6px 20px rgba(0,0,0,.5);z-index:2}
+@media (max-width:860px){.duo{grid-template-columns:1fr}}
+.duo.rev{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.duo-pair video{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:860px){.duo.rev{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<div class="sbar" aria-hidden="true"></div>
 <!-- ===== 헤더 ===== -->
 <header class="logo-bar">
   <a href="#top" class="logo" id="top" aria-label="공주핏 홈">
@@ -286,6 +404,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold2);outline-offs
   <ul>
     <li><a href="#story">공주핏 소개</a></li>
     <li><a href="#trainer">트레이너</a></li>
+    <li><a href="#bodyprofile">바디프로필</a></li>
     <li><a href="#program">프로그램</a></li>
     <li><a href="#result">변화 사례</a></li>
     <li><a href="#location">오시는 길</a></li>
@@ -341,8 +460,17 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold2);outline-offs
       <p>여자만을 위한 공간, 여자의 몸을 아는 PT — 내포신도시 공주핏</p>
     </div>
   </div>
+  <canvas id="dust" aria-hidden="true"></canvas>
   <div class="arrows"><button data-dir="1" aria-label="다음">›</button><button data-dir="-1" aria-label="이전">‹</button></div>
   <div class="bars"><span class="on"><i></i></span><span><i></i></span><span><i></i></span></div>
+</div>
+
+<!-- ===== 골드 리본 ===== -->
+<div class="ribbon" role="region" aria-label="수상 및 경력">
+  <div class="track">
+    <div class="grp"><span>2026 WNGP Bikini Model GRAND PRIX Double Winner</span><i>✦</i><span>2025 WNGP Sports Model GRAND PRIX</span><i>✦</i><span>2025 WNGP Bikini Model GRAND PRIX</span><i>✦</i><span>2025 AFEX Classic Model GRAND PRIX</span><i>✦</i><span>2026 AFEX ALPHA Classic Model OPEN 1st</span><i>✦</i><span>WNGP KOREA 심사위원</span><i>✦</i><span>헬스조선 '이렇게 뺐어요' -54kg</span><i>✦</i><span>내포신도시 여성전용 1:1 PT</span><i>✦</i><span>공주핏 단체 바디프로필</span><i>✦</i></div>
+    <div class="grp" aria-hidden="true"><span>2026 WNGP Bikini Model GRAND PRIX Double Winner</span><i>✦</i><span>2025 WNGP Sports Model GRAND PRIX</span><i>✦</i><span>2025 WNGP Bikini Model GRAND PRIX</span><i>✦</i><span>2025 AFEX Classic Model GRAND PRIX</span><i>✦</i><span>2026 AFEX ALPHA Classic Model OPEN 1st</span><i>✦</i><span>WNGP KOREA 심사위원</span><i>✦</i><span>헬스조선 '이렇게 뺐어요' -54kg</span><i>✦</i><span>내포신도시 여성전용 1:1 PT</span><i>✦</i><span>공주핏 단체 바디프로필</span><i>✦</i></div>
+  </div>
 </div>
 
 <!-- ===== 브랜드 스토리 ===== -->
@@ -410,7 +538,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold2);outline-offs
           <h4>유정주<small>대표</small></h4>
           <p class="quote">건강을 우선, 통증 컨트롤<br>재등록률 1위 트레이너</p>
           <h5>EXPERIENCE</h5><ul><li>현) 공주핏 대표 트레이너</li><li>현) 공주핏 재활 운동 파트</li></ul>
-          <h5>CERTIFICATIONS</h5><ul><li>CESK 대한교정협회 교정운동전문가 68기 현역</li><li>DOCTOR BODY 팀닥터바디 정회원</li><li>NSCA (SNC, RES) 미국체력관리학회 정회원</li><li>NASM CES 미국스포츠학회 정회원</li><li>생활체육 스포츠지도사 2급 (보디빌딩)</li><li>SMEP — Bodyshape Correction, Remedial Exercise, The Nervous System (체형·재활·신경)</li><li>Lift School Lv.1·2·3 (호흡교정 재활파트)</li><li>패스트 스트레칭, 스트레칭뱅</li><li>다이어트 프로그래밍 (단국대 송누리 교수)</li></ul>
+          <h5>CERTIFICATIONS</h5><ul><li>CESK 대한교정협회 교정운동전문가 68기 현역</li><li>DOCTOR BODY 팀닥터바디 정회원</li><li>NSCA SNC</li><li>SMEP Bodyshape Correction (체형)</li><li>SMEP Remedial Exercise (재활)</li><li>SMEP The Nervous System (신경)</li><li>Lift School Lv.1·2·3 (호흡교정 재활파트)</li><li>패스트 스트레칭, 스트레칭뱅</li><li>다이어트 프로그래밍 (단국대 송누리 교수)</li></ul>
         </div>
       </div>
       <div class="tcard">
@@ -421,11 +549,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold2);outline-offs
           <h4>조수현<small>팀장</small></h4>
           <p class="quote">운동은 다 해봤죠? 그런데 왜 몸은 그대로인가요<br>바디 디자이너</p>
           <h5>EXPERIENCE</h5><ul><li>현) 공주핏 대표 트레이너</li><li>현) 공주핏 보디빌딩 트레이너</li></ul>
-          <h5>CERTIFICATIONS</h5><ul><li>생활체육 스포츠지도사 2급 (보디빌딩)</li><li>IFBB (국제보디빌딩연맹) 마스터트레이너</li><li>NSCA SNC, RES, 케틀벨, SMR (트리거포인트)</li><li>스포츠 영양 트레이너 (우수)</li><li>KWTA 대한여성트레이닝학회</li><li>NSCA CSCS 퍼포먼스 기반 트레이닝 설계</li><li>운동처방사 1급</li><li>2026 WNGP Bikini Model — Beginner 2nd · Age 2nd</li><li>2026 NABBA KOREA ACB — Fit Model Top 3rd</li></ul>
+          <h5>CERTIFICATIONS</h5><ul><li>생활체육 스포츠지도사 2급 (보디빌딩)</li><li>IFBB (국제보디빌딩연맹) 마스터트레이너</li><li>NSCA SNC, 케틀벨</li><li>NSCA RES Lv.1</li><li>스포츠 영양 트레이너 (우수)</li><li>KWTA 대한여성트레이닝학회</li><li>운동처방사 1급</li><li>2026 WNGP Bikini Model — Beginner 2nd · Age 2nd</li><li>2026 NABBA KOREA ACB — Fit Model Top 3rd</li></ul>
         </div>
       </div>
       <div class="tcard">
-        <div class="tphoto"><span class="new">NEW</span><div class="photo" data-src="images/t-ksy.jpg" data-label="김선영 트레이너 사진"></div>
+        <div class="tphoto"><div class="photo" data-src="images/t-ksy.jpg" data-label="김선영 트레이너 사진"></div>
           <div class="name"><span class="fam">KIM</span><span class="giv">SUN YOUNG</span></div></div>
         <div class="info">
           <span class="tag">PROFILE</span>
@@ -433,6 +561,50 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold2);outline-offs
           <p class="quote">어제보다 가뿐한 오늘,<br>당신의 일상이 더 무겁지 않도록 돕겠습니다</p>
           <h5>EXPERIENCE</h5><ul><li>현) 공주핏 트레이너</li></ul>
           <h5>CERTIFICATIONS</h5><ul><li>생활체육 스포츠지도사 2급 (보디빌딩)</li><li>FISAF KOREA 국제트레이너</li><li>FMS Level 1</li><li>WTS (Weight Training Specialist) 교육 수료</li><li>KWTA Female Athlete Personal Training Method 교육 수료</li><li>응급처치 및 심폐소생술 자격과정 수료</li><li>시니어 인지·신체 트레이닝 전문가 수료</li><li>H7체형교정협회 산전·산후 전문가 과정 수료</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 바디프로필 ===== -->
+<section id="bodyprofile" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head"><span class="en">BODY PROFILE</span><span class="ko">바디프로필</span></div>
+    <p class="lead">공주핏 트레이너가 <b>직접 준비하고 촬영한</b> 바디프로필입니다.<br>촬영일까지의 식단, 운동, 포징을 몸으로 겪어본 <b>조수진 대표</b>가 회원님의 바디프로필 준비를 직접 맡습니다.</p>
+    <div class="bp-rail" id="bpRail" role="region" aria-label="트레이너 바디프로필 사진">
+      <figure class="bp-card"><img src="images/bp-1.jpg" alt="조수진 대표 바디프로필"><figcaption><b>조수진</b>대표</figcaption></figure>
+      <figure class="bp-card"><img src="images/bp-2.jpg" alt="조수현 팀장 바디프로필"><figcaption><b>조수현</b>팀장</figcaption></figure>
+      <figure class="bp-card"><img src="images/bp-3.jpg" alt="조수진 대표 바디프로필 옆모습"><figcaption><b>조수진</b>대표</figcaption></figure>
+      <figure class="bp-card"><img src="images/bp-4.jpg" alt="조수현 팀장 흑백 바디프로필"><figcaption><b>조수현</b>팀장</figcaption></figure>
+      <figure class="bp-card"><img src="images/bp-5.jpg" alt="조수현 팀장 흑백 바디프로필 앉은 포즈"><figcaption><b>조수현</b>팀장</figcaption></figure>
+    </div>
+    <div class="bp-nav">
+      <button type="button" id="bpPrev" aria-label="이전 사진">‹</button>
+      <button type="button" id="bpNext" aria-label="다음 사진">›</button>
+      <a class="btn fill" href="https://talk.naver.com/wjuy2xg" target="_blank" rel="noopener">바디프로필 상담하기</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 단체 바디프로필 ===== -->
+<section id="team" aria-label="공주핏 단체 바디프로필">
+  <div class="pin">
+    <div class="stage">
+      <div class="track">
+        <div class="intro">
+          <div class="en">Team Body Profile</div>
+          <h2>혼자보다 함께일 때,<br>끝까지 갑니다</h2>
+          <p>공주핏이 함께 준비해 촬영한 단체 바디프로필입니다. 준비는 조수진 대표가 맡았습니다. 스크롤을 내리면 사진이 옆으로 넘어갑니다.</p>
+        </div>
+        <figure style="--ar:4/5"><img src="images/team-1.jpg" alt="공주핏 단체 바디프로필, 흰 의상 다섯 명"></figure>
+        <figure style="--ar:2/3"><img src="images/team-2.jpg" alt="공주핏 단체 바디프로필, 검은 의상 다섯 명 서 있는 포즈"></figure>
+        <figure style="--ar:2/3"><img src="images/team-3.jpg" alt="공주핏 단체 바디프로필, 의자를 둘러싼 포즈"></figure>
+        <figure style="--ar:4/5"><img src="images/team-4.jpg" alt="공주핏 단체 바디프로필, 나란히 선 다섯 명"></figure>
+        <figure style="--ar:4/5"><img src="images/team-5.jpg" alt="공주핏 단체 바디프로필, 의자 위 포즈"></figure>
+        <div class="outro">
+          <h3>단체 바디프로필,<br>함께 준비해볼까요?</h3>
+          <a class="btn fill" href="https://talk.naver.com/wjuy2xg" target="_blank" rel="noopener">단체 바프 문의하기</a>
         </div>
       </div>
     </div>
@@ -503,6 +675,66 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold2);outline-offs
         <div class="big">-54kg</div>
         <p>헬스조선 '이렇게 뺐어요' 소개 사례 · 담당 유정주 트레이너</p>
       </div>
+    </div>
+
+    <div class="mem-head">
+      <h3>회원님 바디프로필</h3>
+      <p>공주핏에서 준비해 촬영한 회원님들의 바디프로필입니다. 바디프로필 준비는 모두 조수진 대표가 담당했습니다.</p>
+    </div>
+    <div class="cmp">
+      <div class="cmp-wrap" id="cmp" style="--pos:50%">
+        <img src="images/cmp-after.jpg" alt="권○○ 회원님 바디프로필 촬영 날의 뒷모습">
+        <div class="cmp-before"><img src="images/cmp-before.jpg" alt="권○○ 회원님 바디프로필 준비 중 뒷모습"></div>
+        <span class="cmp-tag l">Before · 준비 중</span><span class="cmp-tag r">After · 촬영</span>
+        <div class="cmp-line" aria-hidden="true"><i>‹ ›</i></div>
+        <input type="range" id="cmpRange" min="0" max="100" step="0.1" value="50" aria-label="비포 애프터 비교 위치">
+      </div>
+      <div class="cmp-text">
+        <span class="tag">MEMBER STORY</span>
+        <h3>권○○ 회원님</h3>
+        <p class="sub">담당 · 조수진 대표</p>
+        <p>바디프로필을 준비하던 때와 촬영 날의 뒷모습입니다. 사진 위 금색 선을 좌우로 끌어 비교해 보세요.</p>
+      </div>
+    </div>
+    <div class="duo">
+      <div class="cmp-text">
+        <span class="tag">MEMBER STORY</span>
+        <h3>김○○ 회원님</h3>
+        <p class="sub">담당 · 조수진 대표</p>
+        <p>첫 바디프로필을 찍고 끝이 아니었습니다. 이후 한 번 더 촬영한 두 번째 바디프로필까지, 두 번의 촬영을 함께 준비했습니다.</p>
+      </div>
+      <div class="duo-pair">
+        <figure><img src="images/mem-2.jpg" alt="김○○ 회원님 첫 번째 바디프로필"><span class="cmp-tag l">1차 촬영</span></figure>
+        <figure><img src="images/mem-4.jpg" alt="김○○ 회원님 두 번째 바디프로필"><span class="cmp-tag l">2차 촬영</span></figure>
+        <i class="duo-arrow" aria-hidden="true">›</i>
+      </div>
+    </div>
+    <div class="duo rev">
+      <div class="duo-pair">
+        <figure><video src="images/jhm-train.mp4" poster="images/jhm-train.jpg" autoplay muted loop playsinline aria-label="전○○ 회원님 바디프로필 준비 중 등 운동 영상"></video><span class="cmp-tag l">준비 과정</span></figure>
+        <figure><img src="images/jhm-after.jpg" alt="전○○ 회원님 바디프로필 촬영 사진"><span class="cmp-tag l">촬영</span></figure>
+        <i class="duo-arrow" aria-hidden="true">›</i>
+      </div>
+      <div class="cmp-text">
+        <span class="tag">MEMBER STORY</span>
+        <h3>전○○ 회원님</h3>
+        <p class="sub">담당 · 조수진 대표</p>
+        <p>헬스장에서 한 세트씩 쌓아 올린 준비 과정이, 촬영 날 사진으로 남았습니다. 회원님의 첫 바디프로필입니다.</p>
+      </div>
+    </div>
+    <div class="bp-rail" id="memRail" role="region" aria-label="회원 바디프로필 사진">
+      <figure class="bp-card"><img src="images/mem-1.jpg" alt="김○○ 회원님 첫 번째 바디프로필, 청바지 콘셉트"><figcaption><b>김○○</b>회원님 · 1차</figcaption></figure>
+      <figure class="bp-card"><img src="images/mem-3.jpg" alt="김○○ 회원님 두 번째 바디프로필, 브라운 톤"><figcaption><b>김○○</b>회원님 · 2차</figcaption></figure>
+      <figure class="bp-card"><img src="images/mem-5.jpg" alt="권○○ 회원님 바디프로필, 오렌지 배경"><figcaption><b>권○○</b>회원님</figcaption></figure>
+      <figure class="bp-card"><img src="images/mem-6.jpg" alt="권○○ 회원님 바디프로필, 블랙 운동복"><figcaption><b>권○○</b>회원님</figcaption></figure>
+      <figure class="bp-card"><img src="images/jhm-1.jpg" alt="전○○ 회원님 바디프로필, 벽 앞 포즈"><figcaption><b>전○○</b>회원님</figcaption></figure>
+      <figure class="bp-card"><img src="images/jhm-2.jpg" alt="전○○ 회원님 바디프로필, 브라운 톤"><figcaption><b>전○○</b>회원님</figcaption></figure>
+      <figure class="bp-card"><img src="images/jhm-3.jpg" alt="전○○ 회원님 바디프로필, 꽃다발과 함께"><figcaption><b>전○○</b>회원님</figcaption></figure>
+    </div>
+    <div class="bp-nav">
+      <button type="button" id="memPrev" aria-label="이전 사진">‹</button>
+      <button type="button" id="memNext" aria-label="다음 사진">›</button>
+      <a class="btn fill" href="https://talk.naver.com/wjuy2xg" target="_blank" rel="noopener">나도 바디프로필 준비하기</a>
     </div>
   </div>
 </section>
@@ -596,6 +828,111 @@ document.querySelectorAll('.photo').forEach(function(el){
   bars.forEach(function(b,k){b.onclick=function(){go(k)}});
   t=setTimeout(function(){go(1)},5500);
 })();
+
+/* 스크롤 모션 */
+{
+  const root=document.documentElement,motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(motion)root.classList.add('motion');
+  const sbar=document.querySelector('.sbar'),hero=document.getElementById('hero');
+  const pars=[...document.querySelectorAll('.story-img,.ceo-img,.loc .photo')];
+  const team=document.getElementById('team'),pin=team&&team.querySelector('.pin'),track=team&&team.querySelector('.track'),figs=team?[...team.querySelectorAll('figure')]:[];
+  let extra=0,ticking=false;
+  const sizePin=()=>{if(!motion||!pin)return;extra=Math.max(0,track.scrollWidth-innerWidth);pin.style.height=(innerHeight+extra)+'px'};
+  const update=()=>{
+    ticking=false;
+    const sh=root.scrollHeight-innerHeight;
+    if(sbar)sbar.style.transform='scaleX('+(sh>0?Math.min(1,scrollY/sh):0).toFixed(4)+')';
+    if(!motion)return;
+    if(hero)hero.style.setProperty('--hp',Math.min(1,Math.max(0,scrollY/hero.offsetHeight)).toFixed(3));
+    for(const el of pars){const r=el.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)continue;const c=(r.top+r.height/2-innerHeight/2)/innerHeight;el.style.transform='translate3d(0,'+(c*-50).toFixed(1)+'px,0)'}
+    if(pin){
+      const r=pin.getBoundingClientRect(),span=r.height-innerHeight,p=span>0?Math.min(1,Math.max(0,-r.top/span)):0;
+      track.style.transform='translate3d('+(-p*extra).toFixed(1)+'px,0,0)';
+      for(const f of figs){const fr=f.getBoundingClientRect(),c=1-Math.min(1,Math.abs(fr.left+fr.width/2-innerWidth/2)/(innerWidth*.6));f.style.opacity=(.4+.6*c).toFixed(2);f.style.setProperty('--s',(1.12-.12*c).toFixed(3))}
+    }
+  };
+  const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}};
+  addEventListener('scroll',req,{passive:true});
+  addEventListener('resize',()=>{sizePin();req()});
+  addEventListener('load',()=>{sizePin();req()});
+  sizePin();update();
+  if(motion){
+    const items=[...document.querySelectorAll('.sec-head,.lead,.tcard,.case,.gallery .photo,.story-text,.ceo-text,.brush p,.loc dl,.mem-head,.cmp,.duo,.cta .q,.bp-rail')];
+    items.forEach(el=>el.classList.add('rv'));
+    const revealIO=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const el=e.target,sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));el.style.transitionDelay=((Math.max(0,sib.indexOf(el))%4)*.12)+'s';el.classList.add('in');revealIO.unobserve(el);setTimeout(()=>{el.classList.remove('rv','in');el.style.transitionDelay=''},1500)}},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    items.forEach(el=>revealIO.observe(el));
+  }
+}
+
+/* 비포 애프터 끌어서 비교 */
+{
+  const w=document.getElementById('cmp'),r=document.getElementById('cmpRange');
+  if(w&&r){
+    let touched=false;
+    const set=v=>w.style.setProperty('--pos',v+'%');
+    r.addEventListener('input',()=>{touched=true;set(r.value)});
+    if(document.documentElement.classList.contains('motion')){
+      const cmpIO=new IntersectionObserver(es=>{
+        if(!es[0].isIntersecting)return;cmpIO.disconnect();
+        const t0=performance.now();
+        const run=t=>{if(touched)return;const k=Math.min(1,(t-t0)/2600),v=50+Math.sin(k*Math.PI*2)*34*(1-k);r.value=v;set(v.toFixed(1));if(k<1)requestAnimationFrame(run)};
+        requestAnimationFrame(run);
+      },{threshold:.5});
+      cmpIO.observe(w);
+    }
+  }
+}
+
+/* 회원 사진 넘기기 */
+{
+  const rail=document.getElementById('memRail');
+  if(rail){
+    const step=d=>{const c=rail.querySelector('.bp-card');rail.scrollBy({left:d*((c?c.offsetWidth:300)+18),behavior:'smooth'})};
+    document.getElementById('memPrev').addEventListener('click',()=>step(-1));
+    document.getElementById('memNext').addEventListener('click',()=>step(1));
+    rail.tabIndex=0;
+    rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+  }
+}
+
+/* 바디프로필 넘기기 */
+{
+  const rail=document.getElementById('bpRail');
+  if(rail){
+    const step=d=>{const c=rail.querySelector('.bp-card');rail.scrollBy({left:d*((c?c.offsetWidth:300)+18),behavior:'smooth'})};
+    document.getElementById('bpPrev').addEventListener('click',()=>step(-1));
+    document.getElementById('bpNext').addEventListener('click',()=>step(1));
+    rail.tabIndex=0;
+    rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+  }
+}
+
+/* 금빛 입자 */
+{
+  const cv=document.getElementById('dust'),hero=document.getElementById('hero');
+  if(cv&&hero&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const cx=cv.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2);
+    let w=0,h=0,run=false,raf=0;
+    const P=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.5,s:Math.random()*.0008+.00025,a:Math.random()*6.28,t:Math.random()*.03+.008}));
+    const fit=()=>{w=hero.clientWidth;h=hero.clientHeight;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cx.setTransform(dpr,0,0,dpr,0,0)};
+    const tick=()=>{
+      cx.clearRect(0,0,w,h);
+      for(const p of P){
+        p.y-=p.s;p.a+=p.t;
+        if(p.y<-.03){p.y=1.03;p.x=Math.random()}
+        const x=(p.x+Math.sin(p.a)*.006)*w,y=p.y*h,al=.45+Math.sin(p.a*1.7)*.35,R=p.r*4;
+        const g=cx.createRadialGradient(x,y,0,x,y,R);
+        g.addColorStop(0,'rgba(255,240,196,'+al.toFixed(2)+')');
+        g.addColorStop(.35,'rgba(232,200,130,'+(al*.5).toFixed(2)+')');
+        g.addColorStop(1,'rgba(201,173,114,0)');
+        cx.fillStyle=g;cx.beginPath();cx.arc(x,y,R,0,6.29);cx.fill();
+      }
+      raf=run?requestAnimationFrame(tick):0;
+    };
+    const dustRO=new ResizeObserver(fit);dustRO.observe(hero);fit();
+    const dustIO=new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run&&!raf)raf=requestAnimationFrame(tick)});dustIO.observe(hero);
+  }
+}
 
 /* 프로그램 탭 */
 document.querySelectorAll('.tabs button').forEach(function(b){
